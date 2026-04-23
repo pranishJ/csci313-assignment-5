@@ -1,0 +1,33 @@
+<div class="container">
+  <h1>Expense Tracker Dashboard</h1>
+
+  <div class="nav-links">
+    <a routerLink="/profile">Profile</a>
+    <a routerLink="/">Logout</a>
+  </div>
+
+  <div class="summary">
+    <h3>Total Income: ${{ totalIncome() }}</h3>
+    <h3>Total Expense: ${{ totalExpense() }}</h3>
+  </div>
+
+  <app-dashboard-analytics></app-dashboard-analytics>
+
+  <app-category-form></app-category-form>
+
+  <app-transaction-form
+    [editTransaction]="selectedTransaction"
+    (formSubmitted)="clearEdit()">
+  </app-transaction-form>
+
+  <app-transaction-filter
+    (filtersChanged)="updateFilters($event)">
+  </app-transaction-filter>
+
+  <app-budget-form></app-budget-form>
+
+  <app-transaction-list
+    [transactions]="transactions()"
+    (editClicked)="editTransaction($event)">
+  </app-transaction-list>
+</div>

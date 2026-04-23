@@ -1,0 +1,43 @@
+<div class="filter-container">
+  <h2>Search & Filters</h2>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Category</mat-label>
+    <mat-select [(ngModel)]="filters.category" name="category">
+      <mat-option value="">All Categories</mat-option>
+      @for (item of categories(); track item.id) {
+        <mat-option [value]="item.name">{{ item.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Minimum Amount</mat-label>
+    <input matInput type="number" [(ngModel)]="filters.minAmount" name="minAmount" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Maximum Amount</mat-label>
+    <input matInput type="number" [(ngModel)]="filters.maxAmount" name="maxAmount" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Start Date</mat-label>
+    <input matInput type="date" [(ngModel)]="filters.startDate" name="startDate" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>End Date</mat-label>
+    <input matInput type="date" [(ngModel)]="filters.endDate" name="endDate" />
+  </mat-form-field>
+
+  <div class="button-group">
+    <button mat-raised-button color="primary" (click)="applyFilters()">
+      Apply Filters
+    </button>
+
+    <button mat-raised-button color="warn" (click)="clearFilters()">
+      Clear Filters
+    </button>
+  </div>
+</div>

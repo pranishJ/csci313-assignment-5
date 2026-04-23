@@ -1,0 +1,40 @@
+<div class="category-container">
+  <h2>Manage Categories</h2>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Category Name</mat-label>
+    <input matInput [(ngModel)]="category.name" name="name" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Color</mat-label>
+    <input matInput [(ngModel)]="category.color" name="color" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Icon</mat-label>
+    <input matInput [(ngModel)]="category.icon" name="icon" />
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="addCategory()">
+    Add Category
+  </button>
+
+  <div class="category-list">
+    @for (item of categories(); track item.id) {
+      <div class="category-card">
+        <p>
+          <strong>{{ item.name }}</strong>
+          - {{ item.color }} - {{ item.icon }}
+        </p>
+
+        <button
+          mat-button
+          color="warn"
+          (click)="deleteCategory(item.id!)">
+          Delete
+        </button>
+      </div>
+    }
+  </div>
+</div>

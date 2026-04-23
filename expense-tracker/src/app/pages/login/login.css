@@ -1,0 +1,15 @@
+.auth-container {
+  max-width: 450px;
+  margin: 60px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.full-width {
+  width: 100%;
+}
+.error {
+  color: red;
+}
+

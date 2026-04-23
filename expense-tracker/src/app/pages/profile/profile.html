@@ -1,0 +1,31 @@
+<div class="profile-container">
+  <h1>Profile Management</h1>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Name</mat-label>
+    <input matInput [(ngModel)]="name" name="name" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Email</mat-label>
+    <input matInput [(ngModel)]="email" name="email" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Password</mat-label>
+    <input matInput type="password" [(ngModel)]="password" name="password" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Budget Goal</mat-label>
+    <input matInput type="number" [(ngModel)]="budgetGoal" name="budgetGoal" />
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="saveProfile()">
+    Save Profile
+  </button>
+
+  <p>
+    <a routerLink="/dashboard">Back to Dashboard</a>
+  </p>
+</div>

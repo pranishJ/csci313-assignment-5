@@ -1,0 +1,20 @@
+.category-container {
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.category-list {
+  margin-top: 20px;
+}
+
+.category-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+}

@@ -1,0 +1,42 @@
+<div class="budget-container">
+  <h2>Budget Planning</h2>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Category</mat-label>
+    <mat-select [(ngModel)]="budget.category" name="budgetCategory">
+      @for (item of categories(); track item.id) {
+        <mat-option [value]="item.name">{{ item.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Monthly Budget Limit</mat-label>
+    <input matInput type="number" [(ngModel)]="budget.limit" name="limit" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Month</mat-label>
+    <input matInput type="month" [(ngModel)]="budget.month" name="month" />
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="saveBudget()">
+    Save Budget
+  </button>
+
+  <div class="budget-list">
+    @for (item of spendingByBudget(); track item.id) {
+      <div class="budget-card">
+        <p><strong>{{ item.category }}</strong> ({{ item.month }})</p>
+        <p>Budget: ${{ item.limit }}</p>
+        <p>Spent: ${{ item.spent }}</p>
+        <p>Remaining: ${{ item.remaining }}</p>
+        <p>Status: {{ item.status }}</p>
+
+        <button mat-button color="warn" (click)="deleteBudget(item.id!)">
+          Delete
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="list-container">
+  <h2>Transactions</h2>
+
+  @for (item of transactions; track item.id) {
+    <div class="card">
+      <p><strong>{{ item.type }}</strong> - {{ item.category }}</p>
+      <p>$ {{ item.amount }}</p>
+      <p>{{ item.date }}</p>
+      <p>{{ item.notes }}</p>
+
+      <button mat-button color="primary"
+        (click)="editTransaction(item)">
+        Edit
+      </button>
+
+      <button mat-button color="warn"
+        (click)="deleteTransaction(item.id!)">
+        Delete
+      </button>
+    </div>
+  }
+</div>
+

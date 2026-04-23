@@ -1,0 +1,48 @@
+<div class="analytics-container">
+  <h2>Dashboard & Analytics</h2>
+
+  <div class="analytics-grid">
+    <div class="analytics-card">
+      <h3>Monthly Spending Summary</h3>
+      <p>Current Month: {{ currentMonth }}</p>
+      <p>Total Income: ${{ monthlyIncome() }}</p>
+      <p>Total Expense: ${{ monthlyExpense() }}</p>
+    </div>
+
+    <div class="analytics-card">
+      <h3>Income vs Expense</h3>
+      <p>Income: ${{ monthlyIncome() }}</p>
+      <p>Expense: ${{ monthlyExpense() }}</p>
+      <p>Difference: ${{ monthlyIncome() - monthlyExpense() }}</p>
+    </div>
+  </div>
+
+  <div class="analytics-card">
+    <h3>Category-wise Spending</h3>
+
+    @if (categorySpending().length === 0) {
+      <p>No expense data available for this month.</p>
+    } @else {
+      @for (item of categorySpending(); track item.category) {
+        <p>{{ item.category }}: ${{ item.amount }}</p>
+      }
+    }
+  </div>
+
+  <div class="analytics-card">
+    <h3>Budget vs Actual Comparison</h3>
+
+    @if (budgetVsActual().length === 0) {
+      <p>No budget data available for this month.</p>
+    } @else {
+      @for (item of budgetVsActual(); track item.category) {
+        <div class="budget-row">
+          <p><strong>{{ item.category }}</strong></p>
+          <p>Budget: ${{ item.limit }}</p>
+          <p>Spent: ${{ item.spent }}</p>
+          <p>Remaining: ${{ item.remaining }}</p>
+        </div>
+      }
+    }
+  </div>
+</div>
